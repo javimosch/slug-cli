@@ -1,0 +1,29 @@
+name: Build and Release
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+      - run: GOOS=linux GOARCH=amd64 go build -o slug-cli-linux-amd64 .
+      - run: GOOS=linux GOARCH=arm64 go build -o slug-cli-linux-arm64 .
+      - run: GOOS=darwin GOARCH=amd64 go build -o slug-cli-darwin-amd64 .
+      - run: GOOS=darwin GOARCH=arm64 go build -o slug-cli-darwin-arm64 .
+      - run: sha256sum slug-cli-* > checksums.txt
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            slug-cli-linux-amd64
+            slug-cli-linux-arm64
+            slug-cli-darwin-amd64
+            slug-cli-darwin-arm64
+            checksums.txt
