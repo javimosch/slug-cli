@@ -31,3 +31,7 @@ hello-world-this-is-a-test
 ## License
 
 MIT — Copyright (c) 2025 Javier Leandro Arancibia
+
+---
+
+This tool is a plugin for [supercli](https://github.com/javimosch/supercli) — an AI-friendly, config-driven dynamic CLI platform.
